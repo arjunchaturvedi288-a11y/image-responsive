@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Journal — Image Gallery</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Visual Journal</h1>
+  <p>A collection of moments across nature, city, and people.</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input type="text" id="searchInput" placeholder="Search by title…" aria-label="Search images by title">
+  </div>
+
+  <div class="toolbar-controls">
+    <select id="sortSelect" aria-label="Sort images">
+      <option value="default">Sort: Default</option>
+      <option value="title-asc">Title (A–Z)</option>
+      <option value="title-desc">Title (Z–A)</option>
+      <option value="category">Category</option>
+    </select>
+
+    <div class="view-toggle" role="group" aria-label="View mode">
+      <button class="view-btn active" data-view="grid" aria-label="Grid view" title="Grid view">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+      </button>
+      <button class="view-btn" data-view="masonry" aria-label="Masonry view" title="Masonry view">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="filters" id="filters"></div>
+
+<div class="gallery-status" id="galleryStatus" aria-live="polite"></div>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="empty-state hidden" id="emptyState">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+  <p>No images match your search.</p>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-prev" id="lbPrev" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+
+  <div class="lightbox-content">
+    <div class="lb-image-wrap" id="lbImageWrap">
+      <div class="lb-skeleton" id="lbSkeleton"></div>
+      <img id="lbImage" src="" alt="" draggable="false">
+    </div>
+
+    <div class="lightbox-caption">
+      <div class="lb-caption-text">
+        <h3 id="lbTitle"></h3>
+        <span id="lbCategory"></span>
+      </div>
+      <div class="lb-actions">
+        <button class="lb-action-btn" id="lbFavorite" aria-label="Toggle favorite" title="Favorite (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+        </button>
+        <button class="lb-action-btn" id="lbSlideshow" aria-label="Toggle slideshow" title="Slideshow (Space)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="lbSlideshowIcon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+        <button class="lb-action-btn" id="lbDownload" aria-label="Download image" title="Download">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lb-thumbstrip" id="lbThumbstrip"></div>
+  </div>
+
+  <button class="lb-next" id="lbNext" aria-label="Next image">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+  <button class="lb-close" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <div class="lightbox-counter" id="lbCounter"></div>
+  <div class="lb-hint">←/→ navigate · F favorite · Space slideshow · Esc close</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="gallery.js"></script>
+</body>
+</html>
